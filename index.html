@@ -6,7 +6,7 @@
     <title>Konnect Solutions Pvt. Ltd. | Telecom &amp; Fiber Infrastructure Nepal</title>
     <meta
       name="description"
-      content="Nepal's trusted partner for aerial and underground fiber deployment, FTTH rollout, NOC operations, and enterprise managed services. Headquartered at Damkal Marg, Dhobighat-3, Lalitpur."
+      content="Nepal's trusted partner for aerial and underground fiber deployment, FTTH rollout, NOC operations, and enterprise managed services. Head office at Damkal Marg, Dhobighat-3, Lalitpur."
     />
     <meta property="og:title" content="Konnect Solutions Pvt. Ltd. | Telecom &amp; Fiber Infrastructure Nepal" />
     <meta
@@ -15,6 +15,18 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('konnect-theme');
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -22,7 +34,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#070B14] text-slate-100 antialiased selection:bg-red-600/30 selection:text-white">
+  <body class="bg-slate-50 text-slate-900 dark:bg-[#070B14] dark:text-slate-100 antialiased selection:bg-red-600/30 selection:text-slate-950 dark:selection:text-white transition-colors duration-200">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

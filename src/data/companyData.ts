@@ -23,12 +23,12 @@ export interface RegionalHub {
   id: string;
   name: string;
   province: string;
-  role: 'Headquarters' | 'Main Office' | 'Regional Hub';
+  role: 'Head Office' | 'Main Office' | 'Regional Hub';
   lat: number;
   lng: number;
   address: string;
   capabilities: string[];
-  corridorType: 'HQ' | 'Underground & Aerial' | 'Aerial Backbone' | 'Managed FTTH';
+  corridorType: 'Head Office' | 'Underground & Aerial' | 'Aerial Backbone' | 'Managed FTTH';
 }
 
 export const IMAGES = {
@@ -38,6 +38,7 @@ export const IMAGES = {
   nocCenter: '/src/assets/images/project_noc_center_1797765925383.jpg',
   fiberSplicing: '/src/assets/images/project_fiber_splicing_1797765926619.jpg',
   ceoPortrait: '/src/assets/images/ceo_santosh_mishra_1797765925100.jpg',
+  coreTeam: '/assets/aistudio/core-team-corrected.jpg',
 };
 
 export const COMPANY_INFO = {
@@ -249,7 +250,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Centralized NOC & Enterprise AMC Delivery',
     category: 'NOC',
     client: 'Ncell & Enterprise Partners',
-    location: 'Dhobighat-3, Lalitpur HQ',
+    location: 'Dhobighat-3, Lalitpur Head Office',
     year: '2023 – Present',
     summary:
       'Round-the-clock monitoring, incident correlation, automated ticketing, and rapid field escalation powering enterprise annual maintenance contracts and corporate connectivity.',
@@ -262,7 +263,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: [
       { label: 'Operations', value: '24×7×365' },
       { label: 'Service Model', value: 'Enterprise AMC' },
-      { label: 'Dispatch Base', value: 'Lalitpur HQ' },
+      { label: 'Dispatch Base', value: 'Lalitpur Head Office' },
       { label: 'Quality QMS', value: 'ISO 9001' },
     ],
     image: IMAGES.nocCenter,
@@ -344,19 +345,19 @@ export const ADVANTAGE_POINTS = [
 export const REGIONAL_HUBS: RegionalHub[] = [
   {
     id: 'hq-lalitpur',
-    name: 'Lalitpur HQ (Dhobighat-3)',
+    name: 'Lalitpur Head Office (Dhobighat-3)',
     province: 'Bagmati Province',
-    role: 'Headquarters',
-    lat: 27.6745,
-    lng: 85.3029,
+    role: 'Head Office',
+    lat: 27.674971363110743,
+    lng: 85.30398949838124,
     address: 'Damkal Marg, Dhobighat-3, Lalitpur, Nepal',
     capabilities: [
-      'Corporate Headquarters',
+      'Corporate Head Office',
       '24×7 Central NOC',
       'Underground & RMU Command',
       'Enterprise AMC Hub',
     ],
-    corridorType: 'HQ',
+    corridorType: 'Head Office',
   },
   {
     id: 'kathmandu',
@@ -431,7 +432,7 @@ export const REGIONAL_HUBS: RegionalHub[] = [
     role: 'Main Office',
     lat: 26.4525,
     lng: 87.2718,
-    address: 'Eastern Regional HQ, Biratnagar',
+    address: 'Eastern Regional Office, Biratnagar',
     capabilities: ['Backbone Fiber', 'Managed Field Ops', 'FTTH'],
     corridorType: 'Underground & Aerial',
   },
@@ -475,7 +476,7 @@ export const REGIONAL_HUBS: RegionalHub[] = [
     role: 'Main Office',
     lat: 28.6989,
     lng: 80.5897,
-    address: 'Far-Western Regional HQ, Dhangadhi',
+    address: 'Far-Western Regional Office, Dhangadhi',
     capabilities: ['Backbone Maintenance', 'FTTH Rollout', 'Power Support'],
     corridorType: 'Aerial Backbone',
   },
