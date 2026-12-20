@@ -1,5 +1,5 @@
 /// <reference types="google.maps" />
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import {
   APIProvider,
   Map as GoogleMap,
@@ -59,7 +59,7 @@ function BackbonePolylines({
         path: [start, end],
         geodesic: true,
         strokeColor: isUnderground ? '#3B82F6' : '#EF4444',
-        strokeOpacity: isUnderground ? 0.85 : 0.72,
+        strokeOpacity: isUnderground ? 0.85 : 0,
         strokeWeight: isUnderground ? 2.8 : 2,
         icons: isUnderground
           ? undefined
@@ -161,7 +161,7 @@ function HqPlacesLocator({
 }
 
 export function ServiceMapSection({ theme = 'light' }: { theme?: 'light' | 'dark' }) {
-  const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined;
+  const apiKey = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined)?.trim();
   const [filter, setFilter] = useState<HubFilter>('All');
   const [selectedHubId, setSelectedHubId] = useState<string>('hq-lalitpur');
   const [showCorridors, setShowCorridors] = useState(true);
@@ -179,10 +179,13 @@ export function ServiceMapSection({ theme = 'light' }: { theme?: 'light' | 'dark
     nonce: 1,
   });
 
-  const hubCoordRecord: Record<string, { lat: number; lng: number }> = {};
-  REGIONAL_HUBS.forEach((hub) => {
-    hubCoordRecord[hub.id] = hub.id === 'hq-lalitpur' ? hqCoords : { lat: hub.lat, lng: hub.lng };
-  });
+  const hubCoordRecord = useMemo(() => {
+    const record: Record<string, { lat: number; lng: number }> = {};
+    REGIONAL_HUBS.forEach((hub) => {
+      record[hub.id] = hub.id === 'hq-lalitpur' ? hqCoords : { lat: hub.lat, lng: hub.lng };
+    });
+    return record;
+  }, [hqCoords]);
 
   const filteredHubs = REGIONAL_HUBS.filter((hub) => {
     if (filter === 'All') return true;
