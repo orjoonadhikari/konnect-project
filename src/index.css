@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #070b14;
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+    scroll-padding-top: 5rem;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* FTTx animated signal flow */
+.fttx-flow {
+  animation: fttx-dash 1.2s linear infinite;
+}
+
+@keyframes fttx-dash {
+  to {
+    stroke-dashoffset: -15;
+  }
+}
+
+.fttx-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fttx-ring-expand 2.8s ease-out infinite;
+  opacity: 0;
+}
+
+@keyframes fttx-ring-expand {
+  0% {
+    transform: scale(0.45);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.fttx-wave {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: fttx-wave-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes fttx-wave-pulse {
+  0%, 100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .fttx-flow,
+  .fttx-ring,
+  .fttx-wave {
+    animation-duration: 5s;
+  }
+}
+
+/* Refined dark scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070b14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+  border: 2px solid #070b14;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
