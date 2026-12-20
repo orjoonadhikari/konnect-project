@@ -25,7 +25,7 @@ const LAYER_OPTIONS: { id: LayerMode; label: string; caption: string }[] = [
   },
 ];
 
-export function FttxDiagram({ theme = 'dark' }: { theme?: 'light' | 'dark' }) {
+export function FttxDiagram({ theme = 'light' }: { theme?: 'light' | 'dark' }) {
   const [layer, setLayer] = useState<LayerMode>('all');
   const activeMeta = LAYER_OPTIONS.find((opt) => opt.id === layer) ?? LAYER_OPTIONS[0];
 

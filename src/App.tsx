@@ -58,7 +58,7 @@ function ResilientImage({
 export default function App() {
   const [quotaExceeded, setQuotaExceeded] = useState(false);
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    if (typeof document === 'undefined') return 'dark';
+    if (typeof document === 'undefined') return 'light';
     return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
   });
 

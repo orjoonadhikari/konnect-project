@@ -160,7 +160,7 @@ function HqPlacesLocator({
   return null;
 }
 
-export function ServiceMapSection({ theme = 'dark' }: { theme?: 'light' | 'dark' }) {
+export function ServiceMapSection({ theme = 'light' }: { theme?: 'light' | 'dark' }) {
   const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined;
   const [filter, setFilter] = useState<HubFilter>('All');
   const [selectedHubId, setSelectedHubId] = useState<string>('hq-lalitpur');
