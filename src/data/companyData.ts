@@ -338,9 +338,8 @@ export const ADVANTAGE_POINTS = [
 ];
 
 /**
- * Headquarters & regional presence cities drawn directly from the company profile (Slide 8).
- * HQ location is centered on Damkal Marg, Dhobighat-3, Lalitpur, Nepal and optionally refined
- * at runtime via Google Maps Places API when the user opens the locator control.
+ * Head office & regional presence cities drawn directly from the company profile (Slide 8).
+ * Head office location is centered on Damkal Marg, Dhobighat-3, Lalitpur, Nepal.
  */
 export const REGIONAL_HUBS: RegionalHub[] = [
   {
