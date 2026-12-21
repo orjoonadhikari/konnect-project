@@ -414,7 +414,7 @@ export function FttxDiagram({ theme = 'light' }: { theme?: 'light' | 'dark' }) {
             <line x1="372" y1="158" x2="505.8" y2="227.9" stroke={palette.leaderStroke} strokeWidth="1" opacity={aerialOpacity} />
             <circle cx="505.8" cy="227.9" r="2.2" fill="#2563eb" opacity={aerialOpacity} />
             <rect x="288" y="146" width="84" height="22" rx="4" fill={palette.calloutBg} stroke={palette.calloutStroke} opacity={aerialOpacity} />
-            <text x="299" y="161" opacity={aerialOpacity}>Fiber splicer</text>
+            <text x="299" y="161" opacity={aerialOpacity}>Fiber Splitter</text>
           </g>
         </svg>
       </div>
