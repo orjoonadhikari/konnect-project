@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { ArrowRight, Check, User } from 'lucide-react';
 import { Header } from './components/Header';
 import { BrandLogo } from './components/BrandLogo';
-import { FttxDiagram } from './components/FttxDiagram';
 import { ProjectGallery } from './components/ProjectGallery';
 import { ServiceMapSection } from './components/ServiceMapSection';
 import { LifeGallerySection } from './components/LifeGallerySection';
@@ -86,11 +85,11 @@ export default function App() {
           <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-12 pb-12 lg:pt-16 lg:pb-16">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
               <div className="lg:col-span-6 flex flex-col justify-center">
-                <p className="text-sm font-medium text-blue-700 dark:text-blue-400 mb-5">
-                  Damkal Marg, Dhobighat-3, Lalitpur · ISO 9001 Certified
+                <p className="text-xs font-semibold tracking-[0.14em] uppercase text-blue-700 dark:text-blue-400 mb-5">
+                  TELECOM INFRASTRUCTURE · NEPAL
                 </p>
                 <h1 className="text-[clamp(2.25rem,4.2vw,3.75rem)] font-bold tracking-tight leading-[1.08] text-slate-900 dark:text-slate-50 mb-6">
-                  Engineering Nepal&apos;s aerial and underground fiber backbone
+                  Infrastructure that keeps people connected.
                 </h1>
                 <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl mb-8">
                   End-to-end telecom infrastructure, FTTH deployment, and 24×7 managed field operations for ISPs, telecom operators, enterprises, and government utilities.
@@ -242,27 +241,6 @@ export default function App() {
                 ))}
               </div>
             </div>
-          </div>
-        </section>
-
-        {/* Interactive FTTx Network Architecture Section */}
-        <section
-          id="architecture"
-          className="py-20 lg:py-28 bg-slate-50 dark:bg-[#070B14] border-t border-slate-200 dark:border-slate-800/70 transition-colors"
-        >
-          <div className="max-w-7xl mx-auto px-5 sm:px-8">
-            <div className="max-w-2xl mb-10">
-              <p className="text-sm font-medium text-blue-700 dark:text-blue-400 mb-3">
-                Network Architecture
-              </p>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-50 mb-3">
-                Integrated underground and aerial FTTx signal topology
-              </h2>
-              <p className="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-                Switch layers below to inspect how optical signals move from our Central Office hub through underground vaults and aerial ADSS pole corridors to enterprise and residential premises.
-              </p>
-            </div>
-            <FttxDiagram theme={theme} />
           </div>
         </section>
 
@@ -514,12 +492,6 @@ export default function App() {
               className="hover:text-slate-950 dark:hover:text-white transition-colors"
             >
               Capabilities
-            </a>
-            <a
-              href="#architecture"
-              className="hover:text-slate-950 dark:hover:text-white transition-colors"
-            >
-              Network
             </a>
             <a
               href="#projects"

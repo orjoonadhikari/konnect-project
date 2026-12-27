@@ -5,7 +5,6 @@ import { BrandLogo } from './BrandLogo';
 const NAV_LINKS = [
   { label: 'Capabilities', href: '#capabilities' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Network', href: '#architecture' },
   { label: 'Coverage Map', href: '#coverage-map' },
   { label: 'Leadership', href: '#leadership' },
   { label: 'Gallery', href: '#gallery' },
