@@ -81,7 +81,7 @@ export const HERO_METRICS = [
 export const INFRASTRUCTURE_RESOURCES = [
   { value: '870+', label: 'Field technicians & engineers' },
   { value: '55+', label: 'Regional & sub-offices' },
-  { value: '85+', label: 'Operational vehicles & fleet' },
+  { value: '105+', label: 'Operational vehicles & fleet' },
   { value: '140+', label: 'Fusion splicing machines' },
   { value: '60', label: 'OTDR testing units' },
   { value: '258', label: 'Optical power meters' },
@@ -218,7 +218,7 @@ export const PROJECTS: ProjectItem[] = [
       { label: 'Splicing Fleet', value: '140+ Units' },
       { label: 'OTDR Units', value: '60' },
       { label: 'Coverage', value: '7 Provinces' },
-      { label: 'Response Fleet', value: '85+ Vehicles' },
+      { label: 'Response Fleet', value: '105+ Vehicles' },
     ],
     image: IMAGES.aerialAdss,
   },
