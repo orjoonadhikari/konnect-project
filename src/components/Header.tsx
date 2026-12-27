@@ -8,6 +8,7 @@ const NAV_LINKS = [
   { label: 'Coverage Map', href: '#coverage-map' },
   { label: 'Leadership', href: '#leadership' },
   { label: 'Gallery', href: '#gallery' },
+  { label: 'Careers', href: '#careers' },
 ];
 
 export function Header({

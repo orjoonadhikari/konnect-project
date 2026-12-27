@@ -72,7 +72,7 @@ export const COMPANY_INFO = {
 };
 
 export const HERO_METRICS = [
-  { value: '15,000+', unit: 'km', label: 'Fiber network delivered' },
+  { value: '150,000+', unit: 'km', label: 'Fiber network delivered' },
   { value: '1,044+', unit: '', label: 'Employees nationwide' },
   { value: '75+', unit: 'cities', label: 'Across all 7 provinces' },
   { value: '300K+', unit: '', label: 'Customers supported' },
@@ -155,11 +155,11 @@ export const PROJECTS: ProjectItem[] = [
     id: 'ftth-managed-2024',
     title: 'Nationwide FTTH Managed Service Program',
     category: 'Managed Ops',
-    client: 'National ISP Partner',
+    client: '',
     location: '45 Branch Offices across Nepal',
     year: '2024 – Present',
     summary:
-      'Flagship end-to-end managed service contract signed in January 2024, unifying field maintenance, fault restoration, customer support, and network expansion under one accountable SLA framework.',
+      'Flagship end-to-end managed service program unifying field maintenance, fault restoration, customer support, and network expansion under one accountable SLA framework.',
     scope: [
       'Preventive & corrective fiber maintenance',
       'Last-mile FTTH installation & troubleshooting',
@@ -167,7 +167,7 @@ export const PROJECTS: ProjectItem[] = [
       'Dedicated regional spares & fleet staging',
     ],
     metrics: [
-      { label: 'Fiber Network', value: '15,000 km' },
+      { label: 'Fiber Network', value: '150,000+ km' },
       { label: 'Customer Base', value: '300K+' },
       { label: 'Field Staff', value: '900+' },
       { label: 'Branch Offices', value: '45' },
@@ -177,22 +177,22 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'nea-underground-rmu',
-    title: 'NEA Underground Fiber & RMU Deployment',
+    title: 'Underground Fiber & RMU Deployment',
     category: 'Underground',
-    client: 'Nepal Electricity Authority (NEA)',
+    client: '',
     location: 'Kathmandu & Lalitpur Urban Corridors',
-    year: '2023 – 2026',
+    year: '2023 – Present',
     summary:
-      'Turnkey underground HDPE ducting, fiber pulling, vault termination, and Ring Main Unit (RMU) communication fiber integration executed in coordination with TATA and L&T utility infrastructure packages.',
+      'Turnkey underground HDPE ducting, fiber pulling, vault termination, and Ring Main Unit (RMU) communication fiber integration executed across major urban utility infrastructure packages.',
     scope: [
       'Urban trenching & HDPE conduit laying',
-      'NEA-TATA underground fiber corridor',
-      'NEA-L&T underground fiber & RMU integration',
+      'Underground backbone fiber corridor rollout',
+      'Underground fiber & RMU integration',
       'OTDR acceptance testing & GIS mapping',
     ],
     metrics: [
       { label: 'Methodology', value: 'Underground' },
-      { label: 'Packages', value: 'TATA & L&T' },
+      { label: 'Scope', value: 'Turnkey RMU' },
       { label: 'Standard', value: 'ISO 9001' },
       { label: 'Documentation', value: 'GIS As-Built' },
     ],
@@ -203,7 +203,7 @@ export const PROJECTS: ProjectItem[] = [
     id: 'aerial-adss-rollout',
     title: 'Nationwide Aerial ADSS Fiber Rollout',
     category: 'Aerial',
-    client: 'Telecom & ISP Consortium',
+    client: '',
     location: '75+ Cities · All 7 Provinces',
     year: '2022 – Present',
     summary:
@@ -224,11 +224,11 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'ntc-backbone-maintenance',
-    title: 'NTC Backbone Fiber Maintenance',
+    title: 'National Backbone Fiber Maintenance',
     category: 'Aerial',
-    client: 'Nepal Telecom (NTC)',
+    client: '',
     location: 'National Backbone Corridors',
-    year: 'Ongoing',
+    year: '2022 – Present',
     summary:
       'Continuous preventive patrol, emergency cut restoration, splice reinforcement, and attenuation optimization supporting mission-critical national telecom backbone links.',
     scope: [
@@ -249,7 +249,7 @@ export const PROJECTS: ProjectItem[] = [
     id: 'ncell-enterprise-amc',
     title: 'Centralized NOC & Enterprise AMC Delivery',
     category: 'NOC',
-    client: 'Ncell & Enterprise Partners',
+    client: '',
     location: 'Dhobighat-3, Lalitpur Head Office',
     year: '2023 – Present',
     summary:
@@ -331,7 +331,7 @@ export const ADVANTAGE_POINTS = [
   { title: 'ISO certified quality', detail: 'Auditable ISO 9001 standardized processes' },
   { title: 'Skilled workforce', detail: '1,044+ employees, 870+ field technicians' },
   { title: 'Telecom & fiber expertise', detail: 'FTTH, ODN, underground & aerial ADSS' },
-  { title: 'Large-scale experience', detail: '300K+ customers, 15,000+ km fiber' },
+  { title: 'Large-scale experience', detail: '300K+ customers, 150,000+ km fiber' },
   { title: '24×7 support operations', detail: 'NOC monitoring & mobile generator fleet' },
   { title: 'Strong financial growth', detail: 'Sustained national expansion since 2022' },
   { title: 'Technology-driven ops', detail: 'Digital work orders & live KPI dashboards' },

@@ -5,6 +5,7 @@ import { BrandLogo } from './components/BrandLogo';
 import { ProjectGallery } from './components/ProjectGallery';
 import { ServiceMapSection } from './components/ServiceMapSection';
 import { LifeGallerySection } from './components/LifeGallerySection';
+import { CareersSection } from './components/CareersSection';
 import { ContactSection } from './components/ContactSection';
 import {
   IMAGES,
@@ -473,6 +474,9 @@ export default function App() {
         {/* Team & Company Culture Gallery */}
         <LifeGallerySection />
 
+        {/* Careers */}
+        <CareersSection />
+
         {/* Contact & RFP Form */}
         <ContactSection />
       </main>
@@ -510,6 +514,12 @@ export default function App() {
               className="hover:text-slate-950 dark:hover:text-white transition-colors"
             >
               Gallery
+            </a>
+            <a
+              href="#careers"
+              className="hover:text-slate-950 dark:hover:text-white transition-colors"
+            >
+              Careers
             </a>
             <a
               href="#contact"

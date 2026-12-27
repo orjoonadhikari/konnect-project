@@ -148,8 +148,6 @@ export function ProjectGallery() {
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 dark:text-slate-400 mb-3">
                       <span className="text-blue-600 dark:text-blue-400 font-medium">{project.category}</span>
                       <span aria-hidden="true">·</span>
-                      <span>{project.client}</span>
-                      <span aria-hidden="true">·</span>
                       <span className="tabular-nums">{project.year}</span>
                     </div>
 
@@ -246,7 +244,7 @@ export function ProjectGallery() {
                   </h3>
 
                   <p className="text-sm text-blue-600 dark:text-blue-400 mb-5">
-                    {activeProject.client} · {activeProject.location}
+                    {activeProject.location}
                   </p>
 
                   <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
