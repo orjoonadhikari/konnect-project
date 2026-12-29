@@ -11,9 +11,7 @@ import {
   IMAGES,
   COMPANY_INFO,
   HERO_METRICS,
-  INFRASTRUCTURE_RESOURCES,
   FIBER_SERVICES,
-  TECH_CAPABILITIES,
   CORE_VALUES,
   CLIENTS,
   ROADMAP_STEPS,
@@ -138,8 +136,8 @@ export default function App() {
               </div>
             </div>
 
-            {/* Full-width 4-column KPI strip below hero split */}
-            <div className="mt-14 pt-10 border-t border-slate-200 dark:border-slate-800/90 grid grid-cols-2 lg:grid-cols-4 gap-8">
+            {/* Full-width 5-column KPI strip below hero split */}
+            <div className="mt-14 pt-10 border-t border-slate-200 dark:border-slate-800/90 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8">
               {HERO_METRICS.map((metric) => (
                 <div key={metric.label}>
                   <div className="flex items-baseline gap-1.5">
@@ -165,20 +163,19 @@ export default function App() {
           className="py-20 lg:py-28 bg-white dark:bg-[#0B1120] border-t border-slate-200 dark:border-slate-800/70 transition-colors"
         >
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start mb-16">
-              <div className="lg:col-span-5">
-                <p className="text-sm font-medium text-red-600 dark:text-red-400 mb-3">
-                  Core Capabilities
-                </p>
-                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-50 mb-4">
-                  One accountable partner from route survey to live network maintenance
-                </h2>
-                <p className="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Konnect Solutions combines dedicated trenching and aerial rigging crews with certified ISO 9001 quality management and digital operations tracking.
-                </p>
-              </div>
-              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {FIBER_SERVICES.map((service) => (
+            <div className="max-w-3xl mb-12">
+              <p className="text-sm font-medium text-red-600 dark:text-red-400 mb-3">
+                Core Capabilities
+              </p>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-50 mb-4">
+                One accountable partner from route survey to live network maintenance
+              </h2>
+              <p className="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                Konnect Solutions combines dedicated trenching and aerial rigging crews with certified ISO 9001 quality management and digital operations tracking.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {FIBER_SERVICES.map((service) => (
                   <article
                     key={service.number}
                     className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0F172A] p-6 flex flex-col transition-colors"
@@ -208,39 +205,6 @@ export default function App() {
                     </ul>
                   </article>
                 ))}
-              </div>
-            </div>
-
-            {/* Workforce & Technical Resource Ledger */}
-            <div className="pt-12 border-t border-slate-200 dark:border-slate-800/80">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-                <div>
-                  <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-50">
-                    Workforce &amp; dedicated field equipment
-                  </h3>
-                  <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-                    Deployment-ready inventory staged across regional depots for rapid SLA restoration.
-                  </p>
-                </div>
-                <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md md:text-right">
-                  {TECH_CAPABILITIES.join(' · ')}
-                </p>
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-8 gap-y-6">
-                {INFRASTRUCTURE_RESOURCES.map((res) => (
-                  <div
-                    key={res.label}
-                    className="border-t border-slate-200 dark:border-slate-800 pt-4"
-                  >
-                    <div className="text-2xl font-bold text-slate-900 dark:text-slate-100 font-mono tabular-nums">
-                      {res.value}
-                    </div>
-                    <div className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
-                      {res.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
             </div>
           </div>
         </section>
