@@ -163,11 +163,11 @@ export default function App() {
           className="py-20 lg:py-28 bg-white dark:bg-[#0B1120] border-t border-slate-200 dark:border-slate-800/70 transition-colors"
         >
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
-            <div className="max-w-3xl mb-12">
+            <div className="mb-12">
               <p className="text-sm font-medium text-red-600 dark:text-red-400 mb-3">
                 Core Capabilities
               </p>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-50 mb-4">
+              <h2 className="text-[clamp(1.5rem,2.45vw,2.05rem)] font-bold tracking-tight leading-tight text-slate-900 dark:text-slate-50 mb-4 text-wrap">
                 One accountable partner from route survey to live network maintenance
               </h2>
               <p className="text-base text-slate-600 dark:text-slate-400 leading-relaxed">

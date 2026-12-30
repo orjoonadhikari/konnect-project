@@ -232,7 +232,7 @@ export function ServiceMapSection({ theme = 'light' }: { theme?: 'light' | 'dark
                       </span>
                     </div>
                     <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
-                      {hub.province} · {hub.corridorType}
+                      {hub.province}
                     </p>
                   </button>
                 );

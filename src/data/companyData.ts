@@ -72,7 +72,7 @@ export const COMPANY_INFO = {
 };
 
 export const HERO_METRICS = [
-  { value: '25000', unit: 'km+', label: 'Fiber network delivered' },
+  { value: '25,000+', unit: 'km', label: 'Fiber network delivered' },
   { value: '1,044+', unit: '', label: 'Employees nationwide' },
   { value: '75+', unit: 'cities', label: 'Across all 7 provinces' },
   { value: '300K+', unit: '', label: 'Customers supported' },

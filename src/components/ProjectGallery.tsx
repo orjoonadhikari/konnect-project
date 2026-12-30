@@ -155,20 +155,9 @@ export function ProjectGallery() {
                       {project.title}
                     </h3>
 
-                    <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6 flex-1">
+                    <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed flex-1">
                       {project.summary}
                     </p>
-
-                    <div className="grid grid-cols-2 gap-4 pt-4 border-t border-slate-200 dark:border-slate-800/80">
-                      {project.metrics.slice(0, 2).map((metric) => (
-                        <div key={metric.label}>
-                          <div className="text-base font-semibold text-slate-900 dark:text-slate-100 font-mono tabular-nums">
-                            {metric.value}
-                          </div>
-                          <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{metric.label}</div>
-                        </div>
-                      ))}
-                    </div>
                   </div>
                 </button>
               </article>
