@@ -1,0 +1,115 @@
+export const COMPANY_INFO = {
+  name: 'Konnect Solutions Pvt. Ltd.',
+  shortName: 'Konnect Solutions',
+  founded: 2022,
+  tagline: "Nepal's Trusted Partner for Telecom, Fiber, ISP & Enterprise Managed Services",
+  address: 'Damkal Marg, Dhobighat-3, Lalitpur, Nepal',
+  addressShort: 'Damkal Marg-03, Dhobighat, Lalitpur',
+  phones: ['+977 9801064423', '+977 9851164423'],
+  email: 'info@konnectsolution.com.np',
+  website: 'www.konnectsolution.com.np',
+  vision:
+    "To become Nepal's most trusted and technologically advanced managed services and field operations partner, enabling seamless connectivity and infrastructure development throughout the nation.",
+  missionIntro:
+    'World-class field operations, telecom infrastructure and managed services delivered through:',
+  missionPillars: [
+    'Skilled manpower',
+    'Technology-driven operations',
+    'Quality management systems',
+    'Nationwide delivery capability',
+    'Continuous improvement',
+  ],
+  ceo: {
+    name: 'Santosh Kumar Mishra',
+    role: 'Chief Executive Officer',
+    bio: "A visionary leader with extensive experience in Nepal's ICT, telecom, and infrastructure sectors, focused on delivering operational excellence, sustainable growth, and customer-centric solutions.",
+    message:
+      'Since 2022, our focus has remained consistent: build durable fiber infrastructure, maintain disciplined ISO 9001 execution across every province, and give telecom operators, ISPs, and utilities one accountable partner they can rely on 24 hours a day.',
+  },
+};
+
+export const HERO_METRICS = [
+  { value: '25,000+', unit: 'km', label: 'Fiber network delivered' },
+  { value: '1,044+', unit: '', label: 'Employees nationwide' },
+  { value: '75+', unit: 'cities', label: 'Across all 7 provinces' },
+  { value: '300K+', unit: '', label: 'Customers supported' },
+  { value: '140+', unit: '', label: 'Tools and instruments sets' },
+];
+
+export const INFRASTRUCTURE_RESOURCES = [
+  { value: '870+', label: 'Field technicians & engineers' },
+  { value: '55+', label: 'Regional & sub-offices' },
+  { value: '105+', label: 'Operational vehicles & fleet' },
+  { value: '140+', label: 'Fusion splicing machines' },
+  { value: '60', label: 'OTDR testing units' },
+  { value: '258', label: 'Optical power meters' },
+  { value: '65', label: 'Visual fault locators (VFL)' },
+  { value: '24×7', label: 'NOC & mobile generator support' },
+];
+
+export const CORE_VALUES = [
+  {
+    number: '01',
+    title: 'Customer First',
+    description: 'We prioritize customer success and operational uptime in every engagement.',
+  },
+  {
+    number: '02',
+    title: 'Integrity',
+    description: 'We operate with complete transparency, auditable standards, and accountability.',
+  },
+  {
+    number: '03',
+    title: 'Excellence',
+    description: 'We pursue disciplined ISO 9001 operational and field service excellence.',
+  },
+  {
+    number: '04',
+    title: 'Innovation',
+    description: 'We improve continuously through GIS engineering, tracking, and automation.',
+  },
+  {
+    number: '05',
+    title: 'Safety',
+    description: 'We enforce safe working practices across trenches, towers, and live utility lines.',
+  },
+  {
+    number: '06',
+    title: 'Teamwork',
+    description: 'Over 1,044 specialists coordinate seamlessly to sustain nationwide networks.',
+  },
+];
+
+export const CLIENTS = [
+  { name: 'Nepal Telecom', sector: 'Telecom Operator' },
+  { name: 'Ncell', sector: 'Telecom Operator' },
+  { name: 'WorldLink', sector: 'ISP' },
+  { name: 'Vianet', sector: 'ISP' },
+  { name: 'Subisu', sector: 'ISP' },
+  { name: 'DishHome', sector: 'ISP & Media' },
+  { name: 'CGNET', sector: 'ISP' },
+  { name: 'Nepal Electricity Authority', sector: 'Utility Infrastructure' },
+  { name: 'Huawei', sector: 'Technology Partner' },
+  { name: 'ZTE', sector: 'Technology Partner' },
+];
+
+export const ROADMAP_STEPS = [
+  { step: '01', title: 'Expand managed service portfolio' },
+  { step: '02', title: 'Increase automation & digitalization' },
+  { step: '03', title: 'Strengthen enterprise services' },
+  { step: '04', title: 'Grow utility infrastructure business' },
+  { step: '05', title: 'Enhance nationwide service coverage' },
+  { step: '06', title: 'Invest in employee development' },
+  { step: '07', title: 'Implement advanced operational systems' },
+];
+
+export const ADVANTAGE_POINTS = [
+  { title: 'Nationwide delivery', detail: '75+ cities across all 7 provinces' },
+  { title: 'ISO certified quality', detail: 'Auditable ISO 9001 standardized processes' },
+  { title: 'Skilled workforce', detail: '1,044+ employees, 870+ field technicians' },
+  { title: 'Telecom & fiber expertise', detail: 'FTTH, ODN, underground & aerial ADSS' },
+  { title: 'Large-scale experience', detail: '300K+ customers, 25,000+ km fiber' },
+  { title: '24×7 support operations', detail: 'NOC monitoring & mobile generator fleet' },
+  { title: 'Strong financial growth', detail: 'Sustained national expansion since 2022' },
+  { title: 'Technology-driven ops', detail: 'Digital work orders & live KPI dashboards' },
+];
