@@ -4,9 +4,12 @@ export const COMPANY_INFO = {
   founded: 2022,
   tagline: "Nepal's Trusted Partner for Telecom, Fiber, ISP & Enterprise Managed Services",
   address: 'Damkal Marg, Dhobighat-3, Lalitpur, Nepal',
+  mapUrl: 'https://www.google.com/maps/search/?api=1&query=27.674971363110743,85.30398949838124',
   addressShort: 'Damkal Marg-03, Dhobighat, Lalitpur',
   phones: ['+977 9801064423', '+977 9851164423'],
   email: 'info@konnectsolution.com.np',
+  /** Receives project inquiries. Keep in step with api/send.ts. */
+  inquiryEmail: 'santosh.mishra@konnectsolution.com.np',
   website: 'www.konnectsolution.com.np',
   vision:
     "To become Nepal's most trusted and technologically advanced managed services and field operations partner, enabling seamless connectivity and infrastructure development throughout the nation.",
@@ -49,58 +52,53 @@ export const INFRASTRUCTURE_RESOURCES = [
 
 export const CORE_VALUES = [
   {
-    number: '01',
     title: 'Customer First',
     description: 'We prioritize customer success and operational uptime in every engagement.',
   },
   {
-    number: '02',
     title: 'Integrity',
     description: 'We operate with complete transparency, auditable standards, and accountability.',
   },
   {
-    number: '03',
     title: 'Excellence',
     description: 'We pursue disciplined ISO 9001 operational and field service excellence.',
   },
   {
-    number: '04',
     title: 'Innovation',
     description: 'We improve continuously through GIS engineering, tracking, and automation.',
   },
   {
-    number: '05',
     title: 'Safety',
     description: 'We enforce safe working practices across trenches, towers, and live utility lines.',
   },
   {
-    number: '06',
     title: 'Teamwork',
     description: 'Over 1,044 specialists coordinate seamlessly to sustain nationwide networks.',
   },
 ];
 
+/** Listed down the left column first, then the right. */
 export const CLIENTS = [
-  { name: 'Nepal Telecom', sector: 'Telecom Operator' },
-  { name: 'Ncell', sector: 'Telecom Operator' },
-  { name: 'WorldLink', sector: 'ISP' },
-  { name: 'Vianet', sector: 'ISP' },
-  { name: 'Subisu', sector: 'ISP' },
-  { name: 'DishHome', sector: 'ISP & Media' },
-  { name: 'CGNET', sector: 'ISP' },
-  { name: 'Nepal Electricity Authority', sector: 'Utility Infrastructure' },
-  { name: 'Huawei', sector: 'Technology Partner' },
-  { name: 'ZTE', sector: 'Technology Partner' },
+  { name: 'Nepal Telecom', sector: 'Telecom operator' },
+  { name: 'Ncell', sector: 'Telecom operator' },
+  { name: 'Nepal Electricity Authority', sector: 'Utility' },
+  { name: 'Huawei', sector: 'Technology partner' },
+  { name: 'ZTE', sector: 'Technology partner' },
+  { name: 'WorldLink', sector: 'Internet provider' },
+  { name: 'Vianet', sector: 'Internet provider' },
+  { name: 'Subisu', sector: 'Internet provider' },
+  { name: 'DishHome', sector: 'Internet and TV' },
+  { name: 'CGNET', sector: 'Internet provider' },
 ];
 
 export const ROADMAP_STEPS = [
-  { step: '01', title: 'Expand managed service portfolio' },
-  { step: '02', title: 'Increase automation & digitalization' },
-  { step: '03', title: 'Strengthen enterprise services' },
-  { step: '04', title: 'Grow utility infrastructure business' },
-  { step: '05', title: 'Enhance nationwide service coverage' },
-  { step: '06', title: 'Invest in employee development' },
-  { step: '07', title: 'Implement advanced operational systems' },
+  'Expand managed service portfolio',
+  'Increase automation & digitalization',
+  'Strengthen enterprise services',
+  'Grow utility infrastructure business',
+  'Enhance nationwide service coverage',
+  'Invest in employee development',
+  'Implement advanced operational systems',
 ];
 
 export const ADVANTAGE_POINTS = [

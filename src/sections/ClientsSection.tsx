@@ -1,39 +1,38 @@
+import { Section } from '../components/Section';
 import { CLIENTS } from '../data/company';
 
 export function ClientsSection() {
   return (
-    <section className="py-20 lg:py-24 bg-white dark:bg-[#0B1120] border-t border-slate-200 dark:border-slate-800/70 transition-colors">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-          <div>
-            <p className="text-sm font-medium text-red-600 dark:text-red-400 mb-2">
-              Clients &amp; Partners
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
-              Trusted by Nepal&apos;s leading telecom operators, ISPs, and utilities
-            </h2>
-          </div>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
-            Serving telecom, broadband, enterprise, and government infrastructure.
+    <Section tone="navy" className="py-20 lg:py-24 dark:bg-night-soft">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <p className="text-sm font-medium text-red-400 mb-2">
+            Clients &amp; Partners
           </p>
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-50">
+            Trusted by Nepal&apos;s leading telecom operators, ISPs, and utilities
+          </h2>
         </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 border-t border-l border-slate-200 dark:border-slate-800/90">
-          {CLIENTS.map((client) => (
-            <div
-              key={client.name}
-              className="p-6 border-r border-b border-slate-200 dark:border-slate-800/90 bg-slate-50/70 hover:bg-slate-100/80 dark:bg-[#0F172A]/60 dark:hover:bg-[#0F172A] transition-colors flex flex-col justify-between min-h-[112px]"
-            >
-              <span className="text-base font-semibold text-slate-900 dark:text-slate-100 leading-snug">
-                {client.name}
-              </span>
-              <span className="text-xs text-slate-500 dark:text-slate-400 mt-3">
-                {client.sector}
-              </span>
-            </div>
-          ))}
-        </div>
+        <p className="text-sm text-slate-300 dark:text-slate-400">
+          Serving telecom, broadband, enterprise, and government infrastructure.
+        </p>
       </div>
-    </section>
+
+      <ul className="lg:columns-2 gap-x-16">
+        {CLIENTS.map((client) => (
+          <li
+            key={client.name}
+            className="break-inside-avoid flex items-baseline justify-between gap-4 py-5 border-b border-slate-700"
+          >
+            <span className="font-display text-lg sm:text-2xl font-bold tracking-tight leading-tight text-slate-50">
+              {client.name}
+            </span>
+            <span className="shrink-0 text-sm sm:text-base text-slate-300 dark:text-slate-400">
+              {client.sector}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }

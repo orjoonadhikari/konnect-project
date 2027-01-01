@@ -1,11 +1,17 @@
 import holi from '../assets/optimized/gallery-holi.webp';
+import holiPreview from '../assets/optimized/gallery-holi-preview.webp';
 import regionalMeetup from '../assets/optimized/gallery-regional-meetup.webp';
+import regionalMeetupPreview from '../assets/optimized/gallery-regional-meetup-preview.webp';
 import townHall from '../assets/optimized/gallery-town-hall.webp';
+import townHallPreview from '../assets/optimized/gallery-town-hall-preview.webp';
 import yearEnd from '../assets/optimized/gallery-year-end.webp';
+import yearEndPreview from '../assets/optimized/gallery-year-end-preview.webp';
 
 export interface GalleryMoment {
   id: string;
   src: string;
+  /** Smaller copy for the card. The full photo loads when it is opened. */
+  preview: string;
   title: string;
   category: string;
   description: string;
@@ -16,6 +22,7 @@ export const GALLERY_MOMENTS: GalleryMoment[] = [
   {
     id: 'regional-meetup-hotel-seven-star',
     src: regionalMeetup,
+    preview: regionalMeetupPreview,
     title: 'Regional Operations Team Meetup',
     category: 'Field Coordination',
     description:
@@ -25,6 +32,7 @@ export const GALLERY_MOMENTS: GalleryMoment[] = [
   {
     id: 'annual-team-conference',
     src: townHall,
+    preview: townHallPreview,
     title: 'Nationwide Operations Town Hall',
     category: 'Team Strength',
     description:
@@ -34,6 +42,7 @@ export const GALLERY_MOMENTS: GalleryMoment[] = [
   {
     id: 'holi-rooftop-celebration',
     src: holi,
+    preview: holiPreview,
     title: 'Holi Celebration at the Terrace',
     category: 'Company Culture',
     description:
@@ -43,6 +52,7 @@ export const GALLERY_MOMENTS: GalleryMoment[] = [
   {
     id: 'festive-office-frame',
     src: yearEnd,
+    preview: yearEndPreview,
     title: 'Year-End Festive Gathering',
     category: 'Workplace Spirit',
     description:
