@@ -125,7 +125,8 @@ export async function POST(request: Request): Promise<Response> {
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         from: FROM,
-        to: [message.to],
+        // While testing, FORM_TEST_TO receives both forms instead of the real recipients.
+        to: [process.env.FORM_TEST_TO?.trim() || message.to],
         reply_to: replyTo,
         subject: message.subject,
         text: message.lines.join('\n'),

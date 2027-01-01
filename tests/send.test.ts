@@ -9,6 +9,7 @@ let resend: () => Promise<Response>;
 beforeEach(() => {
   sent = [];
   process.env.RESEND_API_KEY = 're_test';
+  delete process.env.FORM_TEST_TO;
   resend = async () => Response.json({ id: '1' });
   globalThis.fetch = (async (url: any, init: any) => {
     sent.push({ url: String(url), headers: init.headers, body: JSON.parse(init.body) });
@@ -55,6 +56,13 @@ test('careers goes to the info inbox with the CV attached', async () => {
   assert.deepEqual(body.attachments, [
     { filename: 'asha.pdf', content: Buffer.from('%PDF-hello').toString('base64') },
   ]);
+});
+
+test('FORM_TEST_TO receives both forms while it is set', async () => {
+  process.env.FORM_TEST_TO = 'tester@example.com';
+  assert.equal((await post(inquiry)).status, 200);
+  assert.equal((await post(careers)).status, 200);
+  assert.deepEqual(sent.map(({ body }) => body.to), [['tester@example.com'], ['tester@example.com']]);
 });
 
 test('careers works without a CV', async () => {
