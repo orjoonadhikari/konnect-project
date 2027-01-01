@@ -81,10 +81,19 @@ export default function App() {
       <main className="flex-1">
         {/* Hero Section: Split-screen proposition + visual carrier, KPI strip cleanly below */}
         <section className="relative overflow-hidden bg-slate-50 dark:bg-[#070B14] transition-colors">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-12 pb-12 lg:pt-16 lg:pb-16">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-8 pb-12 lg:pt-10 lg:pb-16">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
               <div className="lg:col-span-6 flex flex-col justify-center">
-                <p className="text-xs font-semibold tracking-[0.14em] uppercase text-blue-700 dark:text-blue-400 mb-5">
+                <div className="self-start mb-4 rounded-md overflow-hidden ring-1 ring-slate-200/90 dark:ring-slate-700/80 shadow-xs bg-white">
+                  <img
+                    src="/assets/aistudio/image_74dd15a1.png"
+                    alt="ISO 9001:2015 Certified Company"
+                    width={160}
+                    height={43}
+                    className="block w-[160px] h-[43px] object-contain"
+                  />
+                </div>
+                <p className="text-xs font-semibold tracking-[0.14em] uppercase text-blue-700 dark:text-blue-400 mb-4">
                   TELECOM INFRASTRUCTURE · NEPAL
                 </p>
                 <h1 className="text-[clamp(2.25rem,4.2vw,3.75rem)] font-bold tracking-tight leading-[1.08] text-slate-900 dark:text-slate-50 mb-6">

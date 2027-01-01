@@ -37,7 +37,7 @@ export const IMAGES = {
   aerialAdss: '/src/assets/images/project_aerial_adss_1797765925788.jpg',
   nocCenter: '/src/assets/images/project_noc_center_1797765925383.jpg',
   fiberSplicing: '/src/assets/images/project_fiber_splicing_1797765926619.jpg',
-  ceoPortrait: '/src/assets/images/ceo_santosh_mishra_1797765925100.jpg',
+  ceoPortrait: '/assets/aistudio/ceo_image_4392e054.jpeg',
   coreTeam: '/assets/aistudio/core-team-corrected.jpg',
 };
 
@@ -168,7 +168,7 @@ export const PROJECTS: ProjectItem[] = [
       'Dedicated regional spares & fleet staging',
     ],
     metrics: [
-      { label: 'Fiber Network', value: '150,000+ km' },
+      { label: 'Fiber Network', value: '25,000+ km' },
       { label: 'Customer Base', value: '300K+' },
       { label: 'Field Staff', value: '900+' },
       { label: 'Branch Offices', value: '45' },
@@ -332,7 +332,7 @@ export const ADVANTAGE_POINTS = [
   { title: 'ISO certified quality', detail: 'Auditable ISO 9001 standardized processes' },
   { title: 'Skilled workforce', detail: '1,044+ employees, 870+ field technicians' },
   { title: 'Telecom & fiber expertise', detail: 'FTTH, ODN, underground & aerial ADSS' },
-  { title: 'Large-scale experience', detail: '300K+ customers, 150,000+ km fiber' },
+  { title: 'Large-scale experience', detail: '300K+ customers, 25,000+ km fiber' },
   { title: '24×7 support operations', detail: 'NOC monitoring & mobile generator fleet' },
   { title: 'Strong financial growth', detail: 'Sustained national expansion since 2022' },
   { title: 'Technology-driven ops', detail: 'Digital work orders & live KPI dashboards' },

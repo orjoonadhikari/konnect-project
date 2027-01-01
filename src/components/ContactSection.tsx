@@ -9,6 +9,8 @@ interface FormErrors {
   message?: string;
 }
 
+const INQUIRY_EMAIL = 'santosh.mishra@konnectsolution.com.np';
+
 export function ContactSection() {
   const [name, setName] = useState('');
   const [organization, setOrganization] = useState('');
@@ -17,7 +19,7 @@ export function ContactSection() {
   const [service, setService] = useState('Underground Fiber Deployment');
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [submittedMailto, setSubmittedMailto] = useState<string | null>(null);
   const [copiedField, setCopiedField] = useState<string | null>(null);
 
   const copyValue = async (key: string, value: string) => {
@@ -28,6 +30,29 @@ export function ContactSection() {
     } catch {
       // Clipboard may be unavailable in restricted contexts
     }
+  };
+
+  const buildMailtoUrl = () => {
+    const subject = `Project & RFP Inquiry: ${service} — ${name.trim()}`;
+    const lines = [
+      'Hello Santosh Mishra / Konnect Solutions Team,',
+      '',
+      'I would like to submit a project inquiry with the following details:',
+      '',
+      `Full Name: ${name.trim()}`,
+      organization.trim() ? `Organization: ${organization.trim()}` : null,
+      `Work Email: ${email.trim()}`,
+      phone.trim() ? `Phone Number: ${phone.trim()}` : null,
+      `Primary Scope: ${service}`,
+      '',
+      'Project Scope & Location:',
+      message.trim(),
+      '',
+      'Best regards,',
+      name.trim(),
+    ].filter((line): line is string => line !== null);
+
+    return `mailto:${INQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
   };
 
   const handleSubmit = (e: FormEvent) => {
@@ -45,9 +70,17 @@ export function ContactSection() {
     }
 
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length === 0) {
-      setSubmitted(true);
-    }
+    if (Object.keys(nextErrors).length > 0) return;
+
+    const mailtoUrl = buildMailtoUrl();
+    setSubmittedMailto(mailtoUrl);
+
+    const anchor = document.createElement('a');
+    anchor.href = mailtoUrl;
+    anchor.style.display = 'none';
+    document.body.appendChild(anchor);
+    anchor.click();
+    document.body.removeChild(anchor);
   };
 
   const resetForm = () => {
@@ -57,7 +90,7 @@ export function ContactSection() {
     setPhone('');
     setMessage('');
     setErrors({});
-    setSubmitted(false);
+    setSubmittedMailto(null);
   };
 
   return (
@@ -105,14 +138,14 @@ export function ContactSection() {
                   <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Email</h3>
                   <div className="flex items-center gap-2.5 mt-1">
                     <a
-                      href={`mailto:${COMPANY_INFO.email}`}
+                      href={`mailto:${INQUIRY_EMAIL}`}
                       className="text-sm text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white truncate"
                     >
-                      {COMPANY_INFO.email}
+                      {INQUIRY_EMAIL}
                     </a>
                     <button
                       type="button"
-                      onClick={() => copyValue('email', COMPANY_INFO.email)}
+                      onClick={() => copyValue('email', INQUIRY_EMAIL)}
                       aria-label="Copy email address"
                       className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 cursor-pointer shrink-0"
                     >
@@ -164,22 +197,51 @@ export function ContactSection() {
           {/* Right: Project Inquiry Form */}
           <div className="lg:col-span-7">
             <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-6 sm:p-10 shadow-sm dark:shadow-none transition-colors">
-              {submitted ? (
+              {submittedMailto ? (
                 <div className="py-12 text-center">
                   <CheckCircle2 className="w-12 h-12 text-blue-600 dark:text-blue-400 mx-auto mb-4" />
-                  <h3 className="text-2xl font-bold text-slate-900 dark:text-slate-50 mb-2">Inquiry received</h3>
+                  <h3 className="text-2xl font-bold text-slate-900 dark:text-slate-50 mb-2">
+                    Your email draft is ready
+                  </h3>
                   <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto mb-6 leading-relaxed">
-                    Thank you, {name}. Your request regarding{' '}
-                    <strong className="text-slate-900 dark:text-slate-200">{service}</strong> has been prepared for our Lalitpur operations team. For urgent fault restoration or tenders, please call{' '}
-                    <span className="font-mono text-slate-900 dark:text-slate-200">+977 9801064423</span>.
+                    Thank you, {name}. Your email app should now be open with your{' '}
+                    <strong className="text-slate-900 dark:text-slate-200">{service}</strong> inquiry addressed to{' '}
+                    <strong className="text-slate-900 dark:text-slate-200">{INQUIRY_EMAIL}</strong>. Review and hit send there, or call{' '}
+                    <span className="font-mono text-slate-900 dark:text-slate-200">+977 9801064423</span> for urgent inquiries.
                   </p>
-                  <button
-                    type="button"
-                    onClick={resetForm}
-                    className="px-5 py-2.5 text-sm font-semibold text-slate-900 dark:text-white bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 rounded-md transition-colors cursor-pointer"
-                  >
-                    Send Another Inquiry
-                  </button>
+                  <div className="flex flex-wrap items-center justify-center gap-3">
+                    <a
+                      href={submittedMailto}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-red-600 hover:bg-red-500 active:bg-red-700 rounded-md transition-colors"
+                    >
+                      <Mail className="w-4 h-4" />
+                      Open Email App
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => copyValue('submitted-email', INQUIRY_EMAIL)}
+                      className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-md transition-colors cursor-pointer"
+                    >
+                      {copiedField === 'submitted-email' ? (
+                        <>
+                          <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                          Copied
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-4 h-4" />
+                          Copy Email
+                        </>
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={resetForm}
+                      className="px-5 py-2.5 text-sm font-semibold text-slate-900 dark:text-white bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 rounded-md transition-colors cursor-pointer"
+                    >
+                      Send Another Inquiry
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
@@ -290,6 +352,7 @@ export function ContactSection() {
                       <option>24×7 NOC &amp; Backbone Maintenance</option>
                       <option>Route Survey, GIS &amp; Network Design</option>
                       <option>Telecom Tower &amp; Power Systems</option>
+                      <option>Others</option>
                     </select>
                   </div>
 
