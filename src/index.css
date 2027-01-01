@@ -5,18 +5,31 @@
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Light theme section backgrounds, alternating down the page, and the lines on them */
+  --color-tint: #e6edf5;
+  --color-tint-soft: #f3f6fa;
+  --color-tint-line: #d3dde8;
+
+  /* Dark theme backgrounds: page, alternate sections, cards */
+  --color-night: #070b14;
+  --color-night-soft: #0b1120;
+  --color-night-card: #0f172a;
+
+  /* Clients section and footer */
+  --color-navy: #0f1b33;
 }
 
 @layer base {
   html {
-    background-color: #f8fafc;
+    background-color: var(--color-tint);
     color: #0f172a;
     font-family: var(--font-sans);
     scroll-padding-top: 5rem;
   }
 
   html.dark {
-    background-color: #070b14;
+    background-color: var(--color-night);
     color: #f1f5f9;
   }
 
@@ -53,14 +66,62 @@
 }
 
 html.dark ::-webkit-scrollbar-track {
-  background: #070b14;
+  background: var(--color-night);
 }
 
 html.dark ::-webkit-scrollbar-thumb {
   background: #1e293b;
-  border-color: #070b14;
+  border-color: var(--color-night);
 }
 
 html.dark ::-webkit-scrollbar-thumb:hover {
   background: #334155;
+}
+
+/* Core values: cards pile up as the page scrolls. --progress (0 to 5) is set by CoreValues.tsx. */
+.values-stage {
+  --progress: 0;
+  --card: 3.5rem;
+  --strip: 2.5rem;
+  --gap: 1rem;
+  --half: 10.25rem;
+}
+
+.values-cards {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  height: calc(var(--card) + 5 * var(--strip));
+}
+
+.values-cards > li {
+  --spread: calc(var(--card) + var(--gap));
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--card);
+  transform: translateY(
+    max(
+      var(--index) * var(--strip),
+      var(--index) * var(--spread) - var(--progress) * (var(--spread) - var(--strip))
+    )
+  );
+}
+
+@media (min-width: 64rem) {
+  .values-stage {
+    --half: 5.5rem;
+  }
+}
+
+/* Only hold the section still where all of it fits on screen. Elsewhere, tapping a card moves the pile. */
+@media (min-height: 34rem) {
+  .values-track {
+    height: calc(26rem + 5 * 8rem);
+  }
+
+  .values-stage {
+    position: sticky;
+    /* Centred below the header, but never under it */
+    top: max(6rem, 50svh - var(--half));
+  }
 }
