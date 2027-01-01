@@ -110,7 +110,7 @@ export function CareersSection() {
       nextErrors.email = 'Please enter a valid email address.';
     }
     if (!interest) {
-      nextErrors.interest = 'Please choose an area of work.';
+      nextErrors.interest = 'Please select an area of interest.';
     }
 
     if (cv && !/\.(pdf|docx?)$/i.test(cv.name)) {
@@ -121,15 +121,15 @@ export function CareersSection() {
 
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
-      // Bring the first problem into view; on phones the areas sit well above the button.
-      const firstInvalid = nextErrors.interest
-        ? 'input[name="career-interest"]'
-        : nextErrors.name
-          ? '#career-name'
-          : nextErrors.email
-            ? '#career-email'
+      // Bring the first problem into view.
+      const firstInvalid = nextErrors.name
+        ? '#career-name'
+        : nextErrors.email
+          ? '#career-email'
+          : nextErrors.interest
+            ? '#career-interest'
             : '#career-cv';
-      form.querySelector<HTMLInputElement>(firstInvalid)?.focus();
+      form.querySelector<HTMLElement>(firstInvalid)?.focus();
       return;
     }
 
@@ -177,7 +177,7 @@ export function CareersSection() {
             Build the next network with us.
           </h2>
           <p className="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-            We haven&apos;t published specific openings yet. Choose the work you do and share your CV, so our
+            We haven&apos;t published specific openings yet. Choose your area of interest and share your CV, so our
             team has your details when roles open.
           </p>
         </div>
@@ -187,8 +187,8 @@ export function CareersSection() {
           noValidate
           className="grid grid-cols-1 lg:grid-cols-12 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] transition-colors"
         >
-          {/* Photo and work area picker */}
-          <div className="lg:col-span-7 flex flex-col bg-slate-50 dark:bg-slate-950/40 lg:border-r border-slate-200 dark:border-slate-800">
+          {/* Photo and description of the chosen area */}
+          <div className="lg:col-span-7 flex flex-col">
             <div className="relative grow min-h-64 sm:min-h-80 bg-slate-900 overflow-hidden">
               {AREA_IMAGES.filter((src) => loadPhotos || src === photo).map((src) => (
                 <img
@@ -207,47 +207,10 @@ export function CareersSection() {
                   {area?.name ?? 'What kind of work do you do?'}
                 </p>
                 <p className="mt-1.5 text-sm text-slate-200 leading-relaxed">
-                  {area?.detail ?? 'Choose an area below to see what it involves.'}
+                  {area?.detail ?? 'Choose an area of interest to see what it involves.'}
                 </p>
               </div>
             </div>
-
-            {!sent && (
-              <fieldset
-                className="p-6 sm:p-8"
-                onPointerEnter={() => setLoadPhotos(true)}
-                onFocus={() => setLoadPhotos(true)}
-                aria-describedby={errors.interest ? 'career-interest-error' : undefined}
-              >
-                <legend className="sr-only">Area of work</legend>
-                <div className="flex flex-wrap gap-2">
-                  {WORK_AREAS.map(({ name: option }) => (
-                    <label
-                      key={option}
-                      className="px-3.5 py-2 text-sm rounded-md border cursor-pointer transition-colors border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-slate-500 dark:hover:border-slate-500 has-checked:border-blue-700 has-checked:bg-blue-700 has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue-500"
-                    >
-                      <input
-                        type="radio"
-                        name="career-interest"
-                        value={option}
-                        checked={interest === option}
-                        onChange={() => {
-                          setInterest(option);
-                          setErrors((current) => ({ ...current, interest: undefined }));
-                        }}
-                        className="sr-only"
-                      />
-                      {option}
-                    </label>
-                  ))}
-                </div>
-                {errors.interest && (
-                  <p id="career-interest-error" className="mt-3 text-xs text-red-600 dark:text-red-400">
-                    {errors.interest}
-                  </p>
-                )}
-              </fieldset>
-            )}
           </div>
 
           {/* Applicant details */}
@@ -311,6 +274,36 @@ export function CareersSection() {
                   />
                   {errors.email && (
                     <p className="mt-1.5 text-xs text-red-600 dark:text-red-400">{errors.email}</p>
+                  )}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="career-interest"
+                    className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-2"
+                  >
+                    Area of interest
+                  </label>
+                  <select
+                    id="career-interest"
+                    value={interest}
+                    onPointerEnter={() => setLoadPhotos(true)}
+                    onFocus={() => setLoadPhotos(true)}
+                    onChange={(e) => {
+                      setInterest(e.target.value);
+                      setErrors((current) => ({ ...current, interest: undefined }));
+                    }}
+                    className="w-full px-3.5 py-2.5 text-sm rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                  >
+                    <option value="">Select an option</option>
+                    {WORK_AREAS.map((option) => (
+                      <option key={option.name} value={option.name}>
+                        {option.name}
+                      </option>
+                    ))}
+                  </select>
+                  {errors.interest && (
+                    <p className="mt-1.5 text-xs text-red-600 dark:text-red-400">{errors.interest}</p>
                   )}
                 </div>
 

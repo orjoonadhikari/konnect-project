@@ -7,6 +7,7 @@ import { ServiceMapSection } from './components/ServiceMapSection';
 import { LifeGallerySection } from './components/LifeGallerySection';
 import { CareersSection } from './components/CareersSection';
 import { ContactSection } from './components/ContactSection';
+import { CountUp } from './components/CountUp';
 import {
   IMAGES,
   COMPANY_INFO,
@@ -151,7 +152,7 @@ export default function App() {
                 <div key={metric.label}>
                   <div className="flex items-baseline gap-1.5">
                     <span className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-slate-50 font-mono tabular-nums tracking-tight">
-                      {metric.value}
+                      <CountUp value={metric.value} />
                     </span>
                     {metric.unit && (
                       <span className="text-sm font-medium text-blue-700 dark:text-blue-400">
