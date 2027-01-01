@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { MapPin, Phone, Mail, Check, Copy, ExternalLink, CheckCircle2 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/companyData';
+import { sendForm } from '../lib/sendForm';
 
 interface FormErrors {
   name?: string;
@@ -19,7 +20,10 @@ export function ContactSection() {
   const [service, setService] = useState('Underground Fiber Deployment');
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
-  const [submittedMailto, setSubmittedMailto] = useState<string | null>(null);
+  const [website, setWebsite] = useState('');
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
   const [copiedField, setCopiedField] = useState<string | null>(null);
 
   const copyValue = async (key: string, value: string) => {
@@ -55,7 +59,7 @@ export function ContactSection() {
     return `mailto:${INQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const nextErrors: FormErrors = {};
     if (!name.trim()) nextErrors.name = 'Please enter your full name.';
@@ -72,15 +76,16 @@ export function ContactSection() {
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
-    const mailtoUrl = buildMailtoUrl();
-    setSubmittedMailto(mailtoUrl);
-
-    const anchor = document.createElement('a');
-    anchor.href = mailtoUrl;
-    anchor.style.display = 'none';
-    document.body.appendChild(anchor);
-    anchor.click();
-    document.body.removeChild(anchor);
+    setSending(true);
+    setSendError(null);
+    try {
+      await sendForm({ form: 'inquiry', name, organization, email, phone, service, message, website });
+      setSent(true);
+    } catch (error) {
+      setSendError((error as Error).message);
+    } finally {
+      setSending(false);
+    }
   };
 
   const resetForm = () => {
@@ -90,7 +95,7 @@ export function ContactSection() {
     setPhone('');
     setMessage('');
     setErrors({});
-    setSubmittedMailto(null);
+    setSent(false);
   };
 
   return (
@@ -197,43 +202,19 @@ export function ContactSection() {
           {/* Right: Project Inquiry Form */}
           <div className="lg:col-span-7">
             <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-6 sm:p-10 shadow-sm dark:shadow-none transition-colors">
-              {submittedMailto ? (
+              {sent ? (
                 <div className="py-12 text-center">
                   <CheckCircle2 className="w-12 h-12 text-blue-600 dark:text-blue-400 mx-auto mb-4" />
                   <h3 className="text-2xl font-bold text-slate-900 dark:text-slate-50 mb-2">
-                    Your email draft is ready
+                    Your inquiry has been sent
                   </h3>
                   <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto mb-6 leading-relaxed">
-                    Thank you, {name}. Your email app should now be open with your{' '}
-                    <strong className="text-slate-900 dark:text-slate-200">{service}</strong> inquiry addressed to{' '}
-                    <strong className="text-slate-900 dark:text-slate-200">{INQUIRY_EMAIL}</strong>. Review and hit send there, or call{' '}
-                    <span className="font-mono text-slate-900 dark:text-slate-200">+977 9801064423</span> for urgent inquiries.
+                    Thank you, {name}. Our team has received your{' '}
+                    <strong className="text-slate-900 dark:text-slate-200">{service}</strong> inquiry and will reply to{' '}
+                    <strong className="text-slate-900 dark:text-slate-200">{email}</strong>. For urgent inquiries, call{' '}
+                    <span className="font-mono text-slate-900 dark:text-slate-200">+977 9801064423</span>.
                   </p>
                   <div className="flex flex-wrap items-center justify-center gap-3">
-                    <a
-                      href={submittedMailto}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-red-600 hover:bg-red-500 active:bg-red-700 rounded-md transition-colors"
-                    >
-                      <Mail className="w-4 h-4" />
-                      Open Email App
-                    </a>
-                    <button
-                      type="button"
-                      onClick={() => copyValue('submitted-email', INQUIRY_EMAIL)}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-md transition-colors cursor-pointer"
-                    >
-                      {copiedField === 'submitted-email' ? (
-                        <>
-                          <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                          Copied
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-4 h-4" />
-                          Copy Email
-                        </>
-                      )}
-                    </button>
                     <button
                       type="button"
                       onClick={resetForm}
@@ -376,11 +357,37 @@ export function ContactSection() {
                     )}
                   </div>
 
+                  {/* Hidden from people; bots that fill it in are ignored by the server. */}
+                  <input
+                    type="text"
+                    name="website"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="hidden"
+                  />
+
+                  {sendError && (
+                    <div
+                      role="alert"
+                      className="rounded-md border border-red-300 dark:border-red-900 bg-red-50 dark:bg-red-950/40 px-4 py-3 text-sm text-red-700 dark:text-red-300"
+                    >
+                      {sendError} Your details are still here, so you can try again or{' '}
+                      <a href={buildMailtoUrl()} className="font-semibold underline">
+                        send them from your email app
+                      </a>
+                      .
+                    </div>
+                  )}
+
                   <button
                     type="submit"
-                    className="w-full sm:w-auto px-6 py-3 text-sm font-semibold text-white bg-red-600 hover:bg-red-500 active:bg-red-700 rounded-md transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#0F172A]"
+                    disabled={sending}
+                    className="w-full sm:w-auto px-6 py-3 disabled:opacity-60 disabled:cursor-wait text-sm font-semibold text-white bg-red-600 hover:bg-red-500 active:bg-red-700 rounded-md transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#0F172A]"
                   >
-                    Submit Project Inquiry
+                    {sending ? 'Sending…' : 'Submit Project Inquiry'}
                   </button>
                 </form>
               )}

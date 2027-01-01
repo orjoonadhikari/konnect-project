@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowRight, CheckCircle2, Mail, Copy, Check } from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/companyData';
+import { sendForm } from '../lib/sendForm';
 
 const INTEREST_OPTIONS = [
   'Field Technician & Fiber Splicing',
@@ -13,10 +14,13 @@ const INTEREST_OPTIONS = [
   'General Interest',
 ];
 
+const MAX_CV_BYTES = 3 * 1024 * 1024;
+
 interface FormErrors {
   name?: string;
   email?: string;
   interest?: string;
+  cv?: string;
 }
 
 export function CareersSection() {
@@ -24,30 +28,33 @@ export function CareersSection() {
   const [email, setEmail] = useState('');
   const [interest, setInterest] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
-  const [submittedMailto, setSubmittedMailto] = useState<string | null>(null);
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [cv, setCv] = useState<File | null>(null);
+  const [website, setWebsite] = useState('');
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
 
-  const buildMailtoUrl = (applicantName: string, applicantEmail: string, area: string) => {
-    const subject = `Career Interest: ${area} — ${applicantName}`;
+  const buildMailtoUrl = () => {
+    const subject = `Career Interest: ${interest} — ${name.trim()}`;
     const body = [
       'Hello Konnect Solutions Team,',
       '',
       'I would like to register my interest in joining Konnect Solutions Pvt. Ltd.',
       '',
-      `Name: ${applicantName}`,
-      `Email: ${applicantEmail}`,
-      `Area of Interest: ${area}`,
+      `Name: ${name.trim()}`,
+      `Email: ${email.trim()}`,
+      `Area of Interest: ${interest}`,
       '',
       'Please find my CV attached to this email.',
       '',
       'Best regards,',
-      applicantName,
+      name.trim(),
     ].join('\n');
 
     return `mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const nextErrors: FormErrors = {};
 
@@ -61,32 +68,30 @@ export function CareersSection() {
       nextErrors.interest = 'Please select an area of interest.';
     }
 
+    if (cv && !/\.(pdf|docx?)$/i.test(cv.name)) {
+      nextErrors.cv = 'Please upload your CV as a PDF or Word file.';
+    } else if (cv && cv.size > MAX_CV_BYTES) {
+      nextErrors.cv = 'Your CV must be 3 MB or smaller.';
+    }
+
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
-    const mailtoUrl = buildMailtoUrl(name.trim(), email.trim(), interest);
-    setSubmittedMailto(mailtoUrl);
-
-    const anchor = document.createElement('a');
-    anchor.href = mailtoUrl;
-    anchor.style.display = 'none';
-    document.body.appendChild(anchor);
-    anchor.click();
-    document.body.removeChild(anchor);
-  };
-
-  const copyEmail = async () => {
+    setSending(true);
+    setSendError(null);
     try {
-      await navigator.clipboard.writeText(COMPANY_INFO.email);
-      setCopiedEmail(true);
-      setTimeout(() => setCopiedEmail(false), 2000);
-    } catch {
-      // Clipboard may be unavailable in restricted contexts
+      await sendForm({ form: 'careers', name, email, interest, cv, website });
+      setSent(true);
+    } catch (error) {
+      setSendError((error as Error).message);
+    } finally {
+      setSending(false);
     }
   };
 
   const resetForm = () => {
-    setSubmittedMailto(null);
+    setSent(false);
+    setCv(null);
     setName('');
     setEmail('');
     setInterest('');
@@ -117,53 +122,28 @@ export function CareersSection() {
           {/* Right column: Register interest form card */}
           <div className="lg:col-span-6">
             <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-6 sm:p-8 shadow-sm dark:shadow-none transition-colors">
-              {submittedMailto ? (
+              {sent ? (
                 <div className="py-6 space-y-5">
                   <div className="flex items-start gap-3">
                     <CheckCircle2 className="w-6 h-6 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                     <div>
                       <h4 className="text-lg font-semibold text-slate-900 dark:text-slate-50">
-                        Email draft ready
+                        Interest registered
                       </h4>
                       <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
-                        Your email app has been opened with your details addressed to{' '}
-                        <strong className="text-slate-900 dark:text-slate-200">{COMPANY_INFO.email}</strong>.
-                        Please attach your CV there and click send.
+                        Thank you, {name}. Our team has received your details{cv ? ' and CV' : ''} and will reply to{' '}
+                        <strong className="text-slate-900 dark:text-slate-200">{email}</strong>.
                       </p>
                     </div>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-3 pt-2">
-                    <a
-                      href={submittedMailto}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-red-600 hover:bg-red-500 active:bg-red-700 rounded-md transition-colors whitespace-nowrap"
-                    >
-                      <Mail className="w-4 h-4" />
-                      Open Email App
-                    </a>
-                    <button
-                      type="button"
-                      onClick={copyEmail}
-                      className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-md transition-colors cursor-pointer"
-                    >
-                      {copiedEmail ? (
-                        <>
-                          <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                          Copied
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-4 h-4" />
-                          Copy Email
-                        </>
-                      )}
-                    </button>
                     <button
                       type="button"
                       onClick={resetForm}
                       className="px-3 py-2.5 text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white cursor-pointer"
                     >
-                      Edit details
+                      Register another
                     </button>
                   </div>
                 </div>
@@ -234,18 +214,63 @@ export function CareersSection() {
                     )}
                   </div>
 
+                  <div>
+                    <label
+                      htmlFor="career-cv"
+                      className="block text-[11px] font-semibold tracking-[0.08em] uppercase text-slate-600 dark:text-slate-400 mb-2"
+                    >
+                      CV (optional)
+                    </label>
+                    <input
+                      id="career-cv"
+                      type="file"
+                      accept=".pdf,.doc,.docx"
+                      onChange={(e) => setCv(e.target.files?.[0] ?? null)}
+                      className="w-full text-sm text-slate-600 dark:text-slate-400 file:mr-3 file:px-4 file:py-2 file:rounded-md file:border-0 file:text-sm file:font-medium file:bg-slate-100 dark:file:bg-slate-800 file:text-slate-900 dark:file:text-slate-100 file:cursor-pointer"
+                    />
+                    <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">PDF or Word, up to 3 MB.</p>
+                    {errors.cv && (
+                      <p className="mt-1.5 text-xs text-red-600 dark:text-red-400">{errors.cv}</p>
+                    )}
+                  </div>
+
+                  {/* Hidden from people; bots that fill it in are ignored by the server. */}
+                  <input
+                    type="text"
+                    name="website"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="hidden"
+                  />
+
+                  {sendError && (
+                    <div
+                      role="alert"
+                      className="rounded-md border border-red-300 dark:border-red-900 bg-red-50 dark:bg-red-950/40 px-4 py-3 text-sm text-red-700 dark:text-red-300"
+                    >
+                      {sendError} Your details are still here, so you can try again or{' '}
+                      <a href={buildMailtoUrl()} className="font-semibold underline">
+                        send them from your email app
+                      </a>
+                      {cv ? ' (attach your CV there)' : ''}.
+                    </div>
+                  )}
+
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-red-600 hover:bg-red-500 active:bg-red-700 rounded-md transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#0F172A]"
+                    disabled={sending}
+                    className="inline-flex items-center gap-2 px-5 py-3 disabled:opacity-60 disabled:cursor-wait text-sm font-semibold text-white bg-red-600 hover:bg-red-500 active:bg-red-700 rounded-md transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#0F172A]"
                   >
-                    Register interest
+                    {sending ? 'Sending…' : 'Register interest'}
                     <ArrowRight className="w-4 h-4" />
                   </button>
 
                   <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed pt-1">
-                    Selecting Register interest opens your email app with your details addressed to{' '}
+                    Your details are sent to{' '}
                     <span className="text-slate-700 dark:text-slate-300">{COMPANY_INFO.email}</span>.
-                    Attach your CV and send it there.
                   </p>
                 </form>
               )}
