@@ -1,7 +1,12 @@
 import { useState, type FormEvent } from 'react';
 import { MapPin, Phone, Mail, Check, Copy, ExternalLink, CheckCircle2 } from 'lucide-react';
-import { COMPANY_INFO } from '../data/companyData';
-import { sendForm } from '../lib/sendForm';
+import { Field, fieldClass } from '../components/forms/Field';
+import { SendError } from '../components/forms/SendError';
+import { TrapField } from '../components/forms/TrapField';
+import { COMPANY_INFO } from '../data/company';
+import { useFormSubmission } from '../hooks/useFormSubmission';
+import { mailtoUrl } from '../lib/mailto';
+import { isEmail } from '../lib/validation';
 
 interface FormErrors {
   name?: string;
@@ -20,10 +25,7 @@ export function ContactSection() {
   const [service, setService] = useState('Underground Fiber Deployment');
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
-  const [website, setWebsite] = useState('');
-  const [sending, setSending] = useState(false);
-  const [sent, setSent] = useState(false);
-  const [sendError, setSendError] = useState<string | null>(null);
+  const submission = useFormSubmission('inquiry');
   const [copiedField, setCopiedField] = useState<string | null>(null);
 
   const copyValue = async (key: string, value: string) => {
@@ -56,14 +58,14 @@ export function ContactSection() {
       name.trim(),
     ].filter((line): line is string => line !== null);
 
-    return `mailto:${INQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+    return mailtoUrl(INQUIRY_EMAIL, subject, lines);
   };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const nextErrors: FormErrors = {};
     if (!name.trim()) nextErrors.name = 'Please enter your full name.';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+    if (!isEmail(email)) {
       nextErrors.email = 'Please enter a valid email address.';
     }
     if (phone.trim() && phone.replace(/\D/g, '').length < 7) {
@@ -76,16 +78,7 @@ export function ContactSection() {
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
-    setSending(true);
-    setSendError(null);
-    try {
-      await sendForm({ form: 'inquiry', name, organization, email, phone, service, message, website });
-      setSent(true);
-    } catch (error) {
-      setSendError((error as Error).message);
-    } finally {
-      setSending(false);
-    }
+    await submission.submit({ name, organization, email, phone, service, message });
   };
 
   const resetForm = () => {
@@ -95,7 +88,7 @@ export function ContactSection() {
     setPhone('');
     setMessage('');
     setErrors({});
-    setSent(false);
+    submission.reset();
   };
 
   return (
@@ -202,7 +195,7 @@ export function ContactSection() {
           {/* Right: Project Inquiry Form */}
           <div className="lg:col-span-7">
             <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-6 sm:p-10 shadow-sm dark:shadow-none transition-colors">
-              {sent ? (
+              {submission.sent ? (
                 <div className="py-12 text-center">
                   <CheckCircle2 className="w-12 h-12 text-blue-600 dark:text-blue-400 mx-auto mb-4" />
                   <h3 className="text-2xl font-bold text-slate-900 dark:text-slate-50 mb-2">
@@ -212,7 +205,7 @@ export function ContactSection() {
                     Thank you, {name}. Our team has received your{' '}
                     <strong className="text-slate-900 dark:text-slate-200">{service}</strong> inquiry and will reply to{' '}
                     <strong className="text-slate-900 dark:text-slate-200">{email}</strong>. For urgent inquiries, call{' '}
-                    <span className="font-mono text-slate-900 dark:text-slate-200">+977 9801064423</span>.
+                    <span className="font-mono text-slate-900 dark:text-slate-200">{COMPANY_INFO.phones[0]}</span>.
                   </p>
                   <div className="flex flex-wrap items-center justify-center gap-3">
                     <button
@@ -236,96 +229,57 @@ export function ContactSection() {
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label
-                        htmlFor="contact-name"
-                        className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-2"
-                      >
-                        Full Name *
-                      </label>
+                    <Field id="contact-name" label="Full Name *" error={errors.name}>
                       <input
                         id="contact-name"
                         type="text"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="e.g. Rajesh Shrestha"
-                        className="w-full px-3.5 py-2.5 text-sm rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                        className={fieldClass}
                       />
-                      {errors.name && (
-                        <p className="mt-1.5 text-xs text-red-600 dark:text-red-400">{errors.name}</p>
-                      )}
-                    </div>
-                    <div>
-                      <label
-                        htmlFor="contact-org"
-                        className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-2"
-                      >
-                        Organization
-                      </label>
+                    </Field>
+                    <Field id="contact-org" label="Organization">
                       <input
                         id="contact-org"
                         type="text"
                         value={organization}
                         onChange={(e) => setOrganization(e.target.value)}
                         placeholder="ISP, Telecom Operator, or Enterprise"
-                        className="w-full px-3.5 py-2.5 text-sm rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                        className={fieldClass}
                       />
-                    </div>
+                    </Field>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label
-                        htmlFor="contact-email"
-                        className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-2"
-                      >
-                        Work Email *
-                      </label>
+                    <Field id="contact-email" label="Work Email *" error={errors.email}>
                       <input
                         id="contact-email"
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="name@company.com.np"
-                        className="w-full px-3.5 py-2.5 text-sm rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                        className={fieldClass}
                       />
-                      {errors.email && (
-                        <p className="mt-1.5 text-xs text-red-600 dark:text-red-400">{errors.email}</p>
-                      )}
-                    </div>
-                    <div>
-                      <label
-                        htmlFor="contact-phone"
-                        className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-2"
-                      >
-                        Phone Number
-                      </label>
+                    </Field>
+                    <Field id="contact-phone" label="Phone Number" error={errors.phone}>
                       <input
                         id="contact-phone"
                         type="tel"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+977 98XXXXXXXX"
-                        className="w-full px-3.5 py-2.5 text-sm rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 font-mono"
+                        className={`${fieldClass} font-mono`}
                       />
-                      {errors.phone && (
-                        <p className="mt-1.5 text-xs text-red-600 dark:text-red-400">{errors.phone}</p>
-                      )}
-                    </div>
+                    </Field>
                   </div>
 
-                  <div>
-                    <label
-                      htmlFor="contact-service"
-                      className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-2"
-                    >
-                      Primary Scope
-                    </label>
+                  <Field id="contact-service" label="Primary Scope">
                     <select
                       id="contact-service"
                       value={service}
                       onChange={(e) => setService(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                      className={fieldClass}
                     >
                       <option>Underground Fiber Deployment</option>
                       <option>Aerial ADSS Fiber Rollout</option>
@@ -335,59 +289,34 @@ export function ContactSection() {
                       <option>Telecom Tower &amp; Power Systems</option>
                       <option>Others</option>
                     </select>
-                  </div>
+                  </Field>
 
-                  <div>
-                    <label
-                      htmlFor="contact-message"
-                      className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-2"
-                    >
-                      Project Scope &amp; Location *
-                    </label>
+                  <Field id="contact-message" label="Project Scope & Location *" error={errors.message}>
                     <textarea
                       id="contact-message"
                       rows={4}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Describe estimated route km, province/city coverage, aerial or underground preference, and target schedule..."
-                      className="w-full px-3.5 py-2.5 text-sm rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 resize-y"
+                      className={`${fieldClass} resize-y`}
                     />
-                    {errors.message && (
-                      <p className="mt-1.5 text-xs text-red-600 dark:text-red-400">{errors.message}</p>
-                    )}
-                  </div>
+                  </Field>
 
-                  {/* Hidden from people; bots that fill it in are ignored by the server. */}
-                  <input
-                    type="text"
-                    name="website"
-                    value={website}
-                    onChange={(e) => setWebsite(e.target.value)}
-                    tabIndex={-1}
-                    autoComplete="off"
-                    aria-hidden="true"
-                    className="hidden"
-                  />
+                  <TrapField value={submission.trap} onChange={submission.setTrap} />
 
-                  {sendError && (
-                    <div
-                      role="alert"
-                      className="rounded-md border border-red-300 dark:border-red-900 bg-red-50 dark:bg-red-950/40 px-4 py-3 text-sm text-red-700 dark:text-red-300"
-                    >
-                      {sendError} Your details are still here, so you can try again or{' '}
-                      <a href={buildMailtoUrl()} className="font-semibold underline">
-                        send them from your email app
-                      </a>
-                      .
-                    </div>
+                  {submission.error && (
+                    <SendError
+                      message={submission.error}
+                      mailtoHref={buildMailtoUrl()}
+                    />
                   )}
 
                   <button
                     type="submit"
-                    disabled={sending}
+                    disabled={submission.sending}
                     className="w-full sm:w-auto px-6 py-3 disabled:opacity-60 disabled:cursor-wait text-sm font-semibold text-white bg-red-600 hover:bg-red-500 active:bg-red-700 rounded-md transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#0F172A]"
                   >
-                    {sending ? 'Sending…' : 'Submit Project Inquiry'}
+                    {submission.sending ? 'Sending…' : 'Submit Project Inquiry'}
                   </button>
                 </form>
               )}

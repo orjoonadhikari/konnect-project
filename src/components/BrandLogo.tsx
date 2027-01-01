@@ -1,3 +1,6 @@
+import logoDark from '../assets/optimized/logo-dark.webp';
+import logoLight from '../assets/optimized/logo-light.webp';
+
 export function BrandLogo({
   showSubtitle = false,
   size = 'md',
@@ -12,13 +15,13 @@ export function BrandLogo({
     <div className="inline-flex items-center gap-3 select-none shrink-0">
       {/* Light mode: original uploaded logo with dark navy Konnect text */}
       <img
-        src="/assets/aistudio/logo_521fe958.png"
+        src={logoLight}
         alt="Konnect Solutions Pvt. Ltd."
         className={`${heightClass} w-auto object-contain block dark:hidden`}
       />
       {/* Dark mode: uploaded logo adapted with crisp white Konnect text */}
       <img
-        src="/assets/aistudio/logo-dark.png"
+        src={logoDark}
         alt="Konnect Solutions Pvt. Ltd."
         className={`${heightClass} w-auto object-contain hidden dark:block`}
       />

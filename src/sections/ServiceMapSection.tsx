@@ -1,6 +1,8 @@
 import { useState, useCallback } from 'react';
 import { MapPin, Navigation, ExternalLink, Layers, Building2 } from 'lucide-react';
-import { REGIONAL_HUBS, COMPANY_INFO, type RegionalHub } from '../data/companyData';
+import { COMPANY_INFO } from '../data/company';
+import { REGIONAL_HUBS, type RegionalHub } from '../data/hubs';
+import type { Theme } from '../hooks/useTheme';
 
 const HQ_COORDS = { lat: 27.674971363110743, lng: 85.30398949838124 };
 const NEPAL_CENTER = { lat: 27.65, lng: 84.1 };
@@ -20,7 +22,7 @@ function buildEmbedUrl(lat: number, lng: number, zoom: number, mapType: MapLayer
   return `https://maps.google.com/maps?${params.toString()}`;
 }
 
-export function ServiceMapSection({ theme = 'light' }: { theme?: 'light' | 'dark' }) {
+export function ServiceMapSection({ theme }: { theme: Theme }) {
   const [filter, setFilter] = useState<HubFilter>('All');
   const [selectedHubId, setSelectedHubId] = useState<string>('hq-lalitpur');
   const [viewMode, setViewMode] = useState<'hq' | 'national'>('hq');
