@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Menu, X, Sun, Moon } from 'lucide-react';
+import type { Theme } from '../hooks/useTheme';
 import { BrandLogo } from './BrandLogo';
 
 const NAV_LINKS = [
@@ -15,7 +16,7 @@ export function Header({
   theme,
   onToggleTheme,
 }: {
-  theme: 'light' | 'dark';
+  theme: Theme;
   onToggleTheme: () => void;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
